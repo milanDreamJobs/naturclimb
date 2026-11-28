@@ -3573,6 +3573,10 @@ function renderMemberProfile() {
 
         <div class="prof-section">
           <div class="prof-label">Kde lezu — styl a preference</div>
+          <div class="prof-help-text" id="prof-help-pref" hidden>
+            <b>Preference:</b> jak moc tě tenhle styl baví a láká – ne jak dobře ho lezeš.
+            10 ★ = tohle chci dělat co nejvíc, 1 ★ = spíš výjimečně.
+          </div>
           <div class="prof-help-text" id="prof-help-chci" hidden>
             <b>Chci mentora:</b> bylo by fajn, aby se mnou někdo zkušenější či instruktor lezl či se mnou prošel metodiku.
           </div>
@@ -3582,7 +3586,9 @@ function renderMemberProfile() {
           <div class="prof-table-wrap">
             <table class="prof-style-table">
               <thead><tr>
-                <th>Styl</th><th>Lezu</th><th>Preference</th>
+                <th>Styl</th><th>Lezu</th>
+                <th>Preference<br><button type="button" class="prof-help" aria-expanded="false" aria-controls="prof-help-pref"
+                  aria-label="Co znamená Preference" onclick="profilNapoveda(this,'pref')">?</button></th>
                 <th>Chci<br>mentora<br><button type="button" class="prof-help" aria-expanded="false" aria-controls="prof-help-chci"
                   aria-label="Co znamená Chci mentora" onclick="profilNapoveda(this,'chci')">?</button></th>
                 <th>Jsem<br>mentor<br><button type="button" class="prof-help" aria-expanded="false" aria-controls="prof-help-jsem"
