@@ -6312,7 +6312,7 @@ function renderAdminDraftBanner() {
   const drafts = state.events.filter(e => e.isDraft);
   if (drafts.length === 0) return '';
   return `
-    <div style="background:#fef3c7;border:1.5px solid #f59e0b;border-radius:12px;padding:12px 16px;margin-bottom:16px;cursor:pointer;" onclick="switchAdminTab('trainings')">
+    <div style="background:#fef3c7;border:1.5px solid #f59e0b;border-radius:12px;padding:12px 16px;margin-bottom:16px;cursor:pointer;" onclick="setAdminTab('trainings')">
       🟡 <strong>${drafts.length} ${drafts.length === 1 ? 'člen navrhl akci' : 'členové navrhli akce'}</strong> – zkontroluj návrhy →
     </div>
   `;
