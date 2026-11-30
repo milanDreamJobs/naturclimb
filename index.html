@@ -1080,6 +1080,16 @@
   .pf-item .right { color: var(--ink-soft); }
   .pf-prazdno { text-align: center; color: var(--ink-soft); padding: 24px 16px; }
   .pf-prazdno-ikona { font-size: 32px; opacity: 0.5; margin-bottom: 6px; }
+
+  /* Dashboard: členské příspěvky sezóny */
+  .dash-nezaplaceno {
+    grid-column: 1 / -1; display: block; width: 100%; text-align: left;
+    font-family: inherit; color: var(--ink); cursor: pointer; line-height: 1.35;
+  }
+  .dash-nezaplaceno:hover:not(:disabled), .dash-nezaplaceno:focus-visible { border-color: var(--ink); }
+  .dash-nezaplaceno:disabled { cursor: default; }
+  .dash-nezaplaceno .stat-label, .dash-nezaplaceno .stat-value { display: block; }
+  .dash-pod { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-soft); }
 </style>
 </head>
 <body>
@@ -6368,6 +6378,8 @@ function renderAdminDashboard() {
       </div>
     </div>
 
+    ${renderDashPrispevky()}
+
     ${pastUnsettled.length > 0 ? `
       <div class="alert-section" style="background: var(--blue-dim); border-color: var(--blue);">
         <div class="alert-title" style="color: var(--blue);">⏱ Čekají na zúčtování (${pastUnsettled.length})</div>
@@ -6967,6 +6979,11 @@ function renderPfPrehled(vybrani, vsichni) {
     ['⚠ nikdy', kolik(c => c.p && c.p.helmet_never)],
   ]);
   const jisteni = rozpis(PROFIL_JISTENI.map(o => [o.label, kolik(c => c.p && c.p[o.f])]));
+  const typPrispevku = c => (prispevekSezony(c.m.id, aktualniSezona()) || {}).feeType;
+  const prispevky = rozpis([
+    ['plné', kolik(c => { const t = typPrispevku(c); return !!t && t !== 'reduced'; })],
+    ['zlevněné', kolik(c => typPrispevku(c) === 'reduced')],
+  ]);
 
   return `
     <div class="stats-grid">
@@ -7021,7 +7038,7 @@ function renderPfPrehled(vybrani, vsichni) {
       ${metr('gdpr', 'Souhlas GDPR')}
       ${metr('narozeni', 'Datum narození')}
       ${metr('telefon', 'Telefon')}
-      ${metr('prispevek', 'Příspěvek ' + popisSezony(aktualniSezona()))}
+      ${metr('prispevek', 'Příspěvek ' + popisSezony(aktualniSezona()), { doplnek: prispevky })}
     </div>
 
     <div class="pf-karta">
@@ -7058,6 +7075,52 @@ function renderPfSeznam(vybrani) {
         </button>`;
       }).join('')}
     </div>`;
+}
+
+// Členské příspěvky aktuální sezóny na dashboardu: plné / zlevněné / nezaplaceno.
+// Počítá se stejně jako filtr v záložce Členové, takže čísla sedí i po prokliku.
+// Dokud neběžel SQL krok 11 (tabulka membership_fees), blok se neukáže.
+function renderDashPrispevky() {
+  if (!state.feesReady) return '';
+  const sezona = aktualniSezona();
+  let plne = 0, zlevnene = 0, nezaplaceno = 0, vybranoPlne = 0, vybranoZlevnene = 0;
+  state.members.forEach(m => {
+    const fee = prispevekSezony(m.id, sezona);
+    if (!fee) nezaplaceno++;
+    else if (fee.feeType === 'reduced') { zlevnene++; vybranoZlevnene += Number(fee.amount) || 0; }
+    else { plne++; vybranoPlne += Number(fee.amount) || 0; }
+  });
+  const clenu = state.members.length;
+  const kc = c => c.toLocaleString('cs-CZ') + ' Kč';   // vybraná částka, ne cena – bez plusu z formatKc()
+  return `
+    <div class="section-title">🎫 Příspěvky ${popisSezony(sezona)}</div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">✓ Zaplaceno plné</div>
+        <div class="stat-value green">${plne}</div>
+        <div class="dash-pod">vybráno ${kc(vybranoPlne)}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">✓ Zaplaceno zlevněné</div>
+        <div class="stat-value green">${zlevnene}</div>
+        <div class="dash-pod">vybráno ${kc(vybranoZlevnene)}</div>
+      </div>
+      <button type="button" class="stat-card dash-nezaplaceno"${nezaplaceno ? ' onclick="dashNezaplaceni()"' : ' disabled'}>
+        <span class="stat-label">✗ Nezaplaceno</span>
+        <span class="stat-value ${nezaplaceno ? 'red' : 'green'}">${nezaplaceno}</span>
+        <span class="dash-pod">${nezaplaceno
+          ? `z ${clenu} ${clenu === 1 ? 'člena' : 'členů'} · ukázat kdo →`
+          : 'Všichni mají zaplaceno. 👏'}</span>
+      </button>
+    </div>`;
+}
+
+// Proklik z dashboardu: záložka Členové s filtrem nezaplacených v aktuální sezóně.
+function dashNezaplaceni() {
+  state.ui.feeSeason = aktualniSezona();
+  state.ui.feeFilter = 'unpaid';
+  state.ui.memberSearch = '';
+  setAdminTab('members');
 }
 
 // ============================================
