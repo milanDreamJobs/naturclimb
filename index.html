@@ -931,6 +931,155 @@
   .prof-ro-card .prof-radio { cursor: default; }
   .prof-ro-updated { font-size: 11.5px; color: var(--ink-soft); padding: 0 14px 12px; }
   /* ===== /MEMBER PROFILE ===== */
+
+  /* Admin: přehled profilů (dashboard + filtr) */
+  .pf-filtr, .pf-karta {
+    background: var(--paper-translucent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 14px;
+  }
+  .pf-filtr-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .pf-filtr-title, .pf-karta-titulek { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 15px; }
+  .pf-karta-titulek { margin-bottom: 6px; }
+  .pf-pocet { font-size: 12px; color: var(--ink-soft); }
+  .pf-pocet b { color: var(--ink); font-size: 14px; }
+  .pf-hledat {
+    width: 100%; padding: 9px 11px; border: 1.5px solid var(--line); border-radius: 10px;
+    background: var(--paper); font-family: inherit; font-size: 15px; color: var(--ink);
+  }
+  .pf-hledat:focus { outline: none; border-color: var(--primary); }
+  .pf-pilulky { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .pf-pilulky:not(:empty) { margin-top: 10px; }
+  .pf-pilulka {
+    display: inline-flex; align-items: center; gap: 4px; padding: 3px 3px 3px 10px; border-radius: 16px;
+    background: var(--primary); color: #fff; font-size: 12px; font-weight: 600;
+  }
+  .pf-pilulka.ne { background: var(--warning); }
+  .pf-pilulka button {
+    width: 24px; height: 24px; border-radius: 50%; border: none; cursor: pointer;
+    background: rgba(255, 255, 255, 0.25); color: #fff; font-family: inherit; font-size: 14px; line-height: 1;
+  }
+  .pf-zrusit {
+    background: none; border: none; padding: 4px; cursor: pointer; font-family: inherit;
+    font-size: 12px; font-weight: 600; color: var(--ink-soft); text-decoration: underline;
+  }
+  .pf-rozbal {
+    display: block; margin-top: 10px; padding: 4px 0; background: none; border: none; cursor: pointer;
+    font-family: inherit; font-size: 13px; font-weight: 700; color: var(--primary);
+  }
+  .pf-skupina { margin-top: 12px; }
+  .pf-skupina-nazev {
+    font-size: 11px; font-weight: 700; color: var(--ink-soft); text-transform: uppercase;
+    letter-spacing: 0.06em; margin-bottom: 6px;
+  }
+  .pf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pf-chip {
+    padding: 6px 11px; border-radius: 18px; border: 1.5px solid var(--line); background: var(--paper);
+    color: var(--ink-soft); font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
+  }
+  .pf-chip:hover { border-color: var(--primary); color: var(--primary); }
+  .pf-chip.ano, .pf-chip.leze { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .pf-chip.ne { background: var(--warning); border-color: var(--warning); color: #fff; }
+  .pf-chip.chce { background: var(--secondary); border-color: var(--secondary); color: #fff; }
+  .pf-chip.mentor { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .pf-napoveda { font-size: 11px; color: var(--ink-soft); margin-top: 6px; line-height: 1.4; }
+  .pf-selecty { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pf-select { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+  .pf-select select {
+    width: 100%; padding: 7px 8px; border: 1.5px solid var(--line); border-radius: 8px;
+    background: var(--paper); font-family: inherit; font-size: 14px; color: var(--ink);
+  }
+  .pf-switch {
+    display: flex; gap: 4px; margin-bottom: 14px; padding: 3px;
+    background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--ink); border-radius: 12px;
+  }
+  .pf-switch button {
+    flex: 1; padding: 8px; border: none; border-radius: 8px; background: none; cursor: pointer;
+    font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 13px; color: var(--ink-soft);
+  }
+  .pf-switch button.active { background: var(--ink); color: var(--paper); }
+  .pf-stat, .pf-metr-btn, .pf-sl, .pf-item { line-height: 1.35; }
+  .pf-stat { display: block; width: 100%; text-align: left; font-family: inherit; color: var(--ink); cursor: pointer; }
+  .pf-stat:hover:not(:disabled), .pf-stat:focus-visible { border-color: var(--ink); }
+  .pf-stat:disabled { cursor: default; }
+  .pf-stat .stat-label, .pf-stat .stat-value { display: block; }
+  .pf-stat-pod { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-soft); }
+  /* Řádky pod sebou mají proužky stejně dlouhé – tlačítko vpravo má pevný sloupec */
+  .pf-metr {
+    display: grid; grid-template-columns: minmax(0, 1fr) 88px; align-items: center; column-gap: 10px;
+    padding: 7px 0; border-bottom: 1px solid var(--line);
+  }
+  .pf-metr:last-child { border-bottom: none; }
+  .pf-metr-btn {
+    min-width: 0; display: block; margin: -4px -6px; padding: 4px 6px; border: none; border-radius: 8px;
+    background: none; text-align: left; font-family: inherit; color: var(--ink); cursor: pointer;
+  }
+  .pf-metr-btn:hover:not(:disabled):not(.pf-staticky), .pf-metr-btn:focus-visible { background: rgba(26, 95, 90, 0.07); }
+  .pf-metr-btn:disabled, .pf-staticky { cursor: default; }
+  .pf-metr-radek { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 5px; font-size: 13px; }
+  .pf-metr-cislo { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .pf-metr-cislo .z { font-weight: 500; color: var(--ink-soft); }
+  .pf-metr-doplnek { display: block; margin-top: 4px; font-size: 11px; color: var(--ink-soft); }
+  /* Proužek: rovný u základny, zakulacený na konci hodnoty; podklad je světlejší krok téže barvy */
+  .pf-bar { display: block; height: 8px; border-radius: 0 4px 4px 0; background: var(--primary-dim); }
+  .pf-bar > span { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--primary); }
+  .pf-chybi {
+    justify-self: end; min-height: 28px; padding: 5px 10px; border: 1.5px solid var(--warning); border-radius: 14px;
+    background: var(--paper); color: var(--warning); font-family: inherit; font-size: 12px; font-weight: 700;
+    white-space: nowrap; cursor: pointer;
+  }
+  .pf-chybi:hover, .pf-chybi:focus-visible { background: var(--warning-bg); }
+  .pf-chybi.neutral { border-color: var(--line); color: var(--ink-soft); }
+  .pf-chybi.neutral:hover, .pf-chybi.neutral:focus-visible { background: var(--bg); }
+  .pf-chybi.ok { display: inline-flex; align-items: center; border-color: transparent; background: none; color: var(--ink-soft); font-weight: 500; cursor: default; }
+  .pf-tab { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .pf-tab th {
+    padding: 4px 2px 6px; border-bottom: 1px solid var(--line); text-align: center; line-height: 1.2;
+    font-family: 'Bricolage Grotesque', sans-serif; font-size: 10px; font-weight: 700;
+    color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .pf-tab th:first-child, .pf-tab td:first-child { text-align: left; }
+  .pf-tab td { position: relative; padding: 1px 2px; border-bottom: 1px solid var(--line); text-align: center; white-space: nowrap; }
+  .pf-tab tr:last-child td { border-bottom: none; }
+  .pf-num {
+    min-width: 40px; min-height: 32px; padding: 4px 8px; border: none; border-radius: 8px; background: none;
+    font-family: inherit; font-size: 14px; font-weight: 700; color: var(--ink); cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .pf-num:hover, .pf-num:focus-visible { background: rgba(26, 95, 90, 0.1); }
+  .pf-nula { display: inline-block; min-width: 40px; color: var(--ink-soft); }
+  .pf-varovani { color: var(--warning); font-weight: 700; }
+  /* Varování v buňce nesmí posunout číslo – sedí vedle něj */
+  .pf-tab .pf-varovani { position: absolute; top: 50%; left: calc(50% + 20px); transform: translateY(-50%); }
+  .pf-pozn { margin: 2px 0 6px; font-size: 12px; line-height: 1.4; color: var(--ink-soft); }
+  .pf-podnadpis { margin: 10px 0 4px; font-size: 12px; font-weight: 700; color: var(--ink); }
+  .pf-podnadpis span { font-weight: 500; color: var(--ink-soft); }
+  /* Seřazené skupiny (stupně, roky, věk): hodnota na konci proužku */
+  .pf-sl {
+    display: grid; grid-template-columns: var(--pf-sl-sirka, 64px) 1fr; align-items: center; gap: 8px;
+    width: calc(100% + 8px); margin: 0 -4px; padding: 3px 4px; border: none; border-radius: 6px;
+    background: none; text-align: left; font-family: inherit; color: var(--ink); cursor: pointer;
+  }
+  .pf-sl:hover:not(:disabled), .pf-sl:focus-visible { background: rgba(26, 95, 90, 0.07); }
+  .pf-sl:disabled { cursor: default; }
+  .pf-sl-nazev { font-size: 12px; color: var(--ink-soft); white-space: nowrap; }
+  .pf-sl-plocha { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .pf-sl-plocha > i { display: block; flex: none; height: 12px; border-radius: 0 4px 4px 0; }
+  .pf-sl-plocha > b { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .pf-kopie { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .pf-kopie button {
+    flex: 1; min-width: 96px; padding: 8px 6px; border: 1.5px solid var(--ink); border-radius: 10px;
+    background: var(--paper); color: var(--ink); cursor: pointer;
+    font-family: 'Bricolage Grotesque', sans-serif; font-size: 12px; font-weight: 600;
+  }
+  .pf-kopie button:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+  .pf-kopie button:disabled { opacity: 0.45; cursor: default; }
+  .pf-item { width: 100%; text-align: left; font-family: inherit; color: var(--ink); }
+  .pf-item .title, .pf-item .subtitle { display: block; }
+  .pf-item .subtitle { overflow-wrap: anywhere; }
+  .pf-item .right { color: var(--ink-soft); }
+  .pf-prazdno { text-align: center; color: var(--ink-soft); padding: 24px 16px; }
+  .pf-prazdno-ikona { font-size: 32px; opacity: 0.5; margin-bottom: 6px; }
 </style>
 </head>
 <body>
@@ -1388,7 +1537,7 @@ function profilClena(id) {
 function profilRozpracovany() {
   if (profilStav.dirty || profilStav.saving || profilStav.tah) return true;
   const a = document.activeElement;
-  if (a && a.id === 'clen-hledat') return true;
+  if (a && (a.id === 'clen-hledat' || a.id === 'pf-hledat')) return true;
   return !!(a && a.closest && a.closest('#profil-karta'));
 }
 
@@ -2594,6 +2743,9 @@ async function logout() {
   state.clubProfiles = {};
   state.clubProfilesReady = false;
   state.ui.clenHledat = '';
+  state.ui.pf = null;
+  state.ui.pfOtevreny = false;
+  state.ui.pfPohled = 'prehled';
   state.profileReady = false;
   state.ui.profileTab = 'obecne';
   state.ui.authStep = 'email';
@@ -6121,10 +6273,13 @@ function renderSaunaAdmin() {
 }
 
 function renderAdminTabs() {
+  // Profily jen když se načetly (SQL krok 19) – jinak záložka tiše chybí.
+  if (state.adminTab === 'profiles' && !pfDostupne()) state.adminTab = 'dashboard';
   const tabs = [
     { id: 'dashboard', label: '📊 Dashboard' },
     { id: 'trainings', label: '🧗 Tréninky a akce' },
     { id: 'members', label: '👥 Členové' },
+    ...(pfDostupne() ? [{ id: 'profiles', label: '👤 Profily' }] : []),
     { id: 'settings', label: '⚙ Nastavení' }
   ];
   return `
@@ -6139,6 +6294,7 @@ function renderAdminTabs() {
 function setAdminTab(tab) {
   state.adminTab = tab;
   render();
+  ukazAktivniZalozku();
 }
 
 function renderAdminTab() {
@@ -6146,6 +6302,7 @@ function renderAdminTab() {
     case 'dashboard': return renderAdminDashboard();
     case 'trainings': return renderAdminTrainings();
     case 'members': return renderAdminMembers();
+    case 'profiles': return renderAdminProfily();
     case 'settings': return renderAdminSettings();
   }
 }
@@ -6273,6 +6430,634 @@ function renderAdminDashboard() {
       </div>
     `).join('')}
   `;
+}
+
+// ============================================
+// ADMIN - PŘEHLED PROFILŮ (dashboard + filtr)
+// ============================================
+// Kdo co umí: styly a mentoring, bezpečnost, obtížnost, zkušenosti, evidence
+// (GDPR, datum narození) a pojištění. Filtr nahoře platí pro přehled i seznam
+// pod ním a každé číslo v přehledu je proklik na seznam lidí. Stav filtru drží
+// state.ui.pf, takže ho překreslení appky (Realtime) nesmaže.
+// Seznam se filtruje vynecháním z pole, ne schováváním (viz CLAUDE.md).
+
+const PF_SLABE_MAX = 4;   // sebehodnocení 1–4 = slabé místo
+
+// Vlastnosti pro filtr: 1. klik = má, 2. klik = nemá, 3. klik zruší.
+// Kdo profil nevyplnil, vlastnost nemá (proto „Bez zdravovědy" ukáže i jeho).
+const PF_VLASTNOSTI = [
+  { k: 'vyplnen', sk: 'evidence', ano: 'Vyplněný profil', ne: 'Nevyplněný profil', f: p => !!p },
+  { k: 'gdpr', sk: 'evidence', ano: 'Souhlas GDPR', ne: 'Bez souhlasu GDPR', jen: () => state.krok21Ready,
+    f: p => !!(p && p.gdpr_consent) },
+  { k: 'narozeni', sk: 'evidence', ano: 'Datum narození', ne: 'Bez data narození', jen: () => state.krok21Ready,
+    f: p => !!(p && platneDatumNarozeni(p.birth_date)) },
+  { k: 'telefon', sk: 'evidence', ano: 'Telefon', ne: 'Bez telefonu', f: (p, m) => !!pfTelefon(p, m) },
+  { k: 'prispevek', sk: 'clenstvi', ano: 'Zaplacený příspěvek', ne: 'Nezaplacený příspěvek', jen: () => state.feesReady,
+    f: (p, m) => maZaplacenyPrispevek(m.id, aktualniSezona()) },
+  { k: 'student', sk: 'clenstvi', ano: 'Student', ne: 'Není student', f: p => !!(p && p.is_student) },
+  { k: 'chs', sk: 'clenstvi', ano: 'Člen ČHS', ne: 'Není v ČHS', f: p => !!(p && p.chs_member) },
+  { k: 'instruktor', sk: 'clenstvi', ano: 'Instruktor ČHS', ne: 'Není instruktor', f: p => !!(p && p.is_chs_instructor) },
+  { k: 'pojisteni', sk: 'clenstvi', ano: 'Má pojištění', ne: 'Bez pojištění',
+    f: p => !!(p && (p.insurance === 'chs_trio' || p.insurance === 'alpenverein')) },
+  { k: 'mentor', sk: 'mentoring', ano: 'Je mentor', ne: 'Není mentor', f: p => pfMaRoli(p, 'mentor') },
+  { k: 'chce', sk: 'mentoring', ano: 'Chce mentora', ne: 'Nechce mentora', f: p => pfMaRoli(p, 'chce') },
+  { k: 'course_zdravoveda', sk: 'bezpecnost', ano: 'Zdravověda', ne: 'Bez zdravovědy', f: p => !!(p && p.course_zdravoveda) },
+  { k: 'course_metodika', sk: 'bezpecnost', ano: 'Metodika', ne: 'Bez metodiky', f: p => !!(p && p.course_metodika) },
+  { k: 'course_pady', sk: 'bezpecnost', ano: 'Chytání pádů', ne: 'Bez kurzu pádů', f: p => !!(p && p.course_pady) },
+  { k: 'lekarnicka', sk: 'bezpecnost', ano: 'Nosí lékárničku', ne: 'Nenosí lékárničku', jen: () => state.krok22Ready,
+    f: p => !!(p && (p.first_aid_kit === 'always' || p.first_aid_kit === 'mountains')) },
+  { k: 'prilba', sk: 'bezpecnost', ano: 'Nosí přilbu', ne: 'Nenosí přilbu',
+    f: p => !!(p && (p.helmet_mountains || p.helmet_pisek || p.helmet_sport)) },
+];
+
+// Styl: klikáním leze → chce mentora → je mentor → zrušit.
+const PF_ROLE = {
+  leze:   { ikona: '🧗', text: 'leze' },
+  chce:   { ikona: '🙋', text: 'chce mentora' },
+  mentor: { ikona: '🎓', text: 'je mentor' },
+};
+const PF_ROLE_PORADI = ['leze', 'chce', 'mentor'];
+
+const PF_ZKUSENOST = [
+  { k: 'z0',  label: 'Nováček (0–1 rok)', pil: 'Nováčci (0–1 rok)', od: 0,  az: 1 },
+  { k: 'z2',  label: '2–4 roky',          pil: 'Lezou 2–4 roky',    od: 2,  az: 4 },
+  { k: 'z5',  label: '5–9 let',           pil: 'Lezou 5–9 let',     od: 5,  az: 9 },
+  { k: 'z10', label: '10 a více let',     pil: 'Lezou 10+ let',     od: 10, az: 999 },
+];
+const PF_VEK = [
+  { k: 'v0',  label: 'do 25 let', od: 0,  az: 25 },
+  { k: 'v26', label: '26–35 let', od: 26, az: 35 },
+  { k: 'v36', label: '36–45 let', od: 36, az: 45 },
+  { k: 'v46', label: '46–55 let', od: 46, az: 55 },
+  { k: 'v56', label: '56 a více', od: 56, az: 999 },
+];
+const PF_PRAHY = ['5', '6', '7', '8', '9', '10'];   // „aspoň" stupně v přehledu obtížnosti
+// Seřazené skupiny (stupně, roky, věk) mají jednu barvu v odstínu --primary,
+// tmavší = dál v pořadí. Ověřeno: světlost stoupá po kroku aspoň 0,06 a
+// nejsvětlejší krok má na bílé kontrast 2,2 : 1.
+const PF_RADA = ['#70bab4', '#4da59d', '#2b8e87', '#137771', '#05605a', '#004b46'];
+const PF_RADA_4 = [0, 2, 3, 5];
+const PF_RADA_5 = [0, 1, 2, 3, 5];
+const PF_VYBERY = ['uiaa', 'sax', 'zkusenost', 'vek', 'slabe'];
+
+function pfStav() {
+  if (!state.ui.pf) {
+    state.ui.pf = { vl: {}, styly: {}, uiaa: '', sax: '', zkusenost: '', vek: '', slabe: '', text: '' };
+  }
+  return state.ui.pf;
+}
+
+// Záložka jen pro admina a jen když se profily načetly (SQL krok 19).
+function pfDostupne() {
+  return !!(state.profileReady && state.clubProfilesReady && isAdmin());
+}
+
+function pfTelefon(p, m) {
+  return String((p && p.phone) || (m && m.phone) || '').trim();
+}
+
+// Role se počítá jen u stylu, který má člen zaškrtnutý – stejně jako v jeho profilu.
+function pfStylRole(p, key, role) {
+  if (!p || !p['style_' + key]) return false;
+  if (role === 'chce') return !!p['style_' + key + '_mentor'];
+  if (role === 'mentor') return !!p['style_' + key + '_is_mentor'];
+  return true;
+}
+
+function pfMaRoli(p, role) {
+  return PROFIL_STYLY.some(s => pfStylRole(p, s.key, role));
+}
+
+// Horní hranice teploměru jako celé číslo (7− → 7, 8b → 8); neplatná stará hodnota = nic.
+function pfStupen(p, sys) {
+  const t = PROFIL_TEPLOMERY[sys];
+  if (!p || !t) return null;
+  const v = p[t.hi] || p[t.lo];
+  if (!v || t.stupne.indexOf(v) < 0) return null;
+  return parseInt(v, 10);
+}
+
+function pfRoky(p) {
+  const rok = p ? parseInt(p.year_started, 10) : NaN;
+  if (!rok) return null;
+  const r = new Date().getFullYear() - rok;
+  return r >= 0 ? r : null;
+}
+
+function pfVek(p) {
+  const d = p ? platneDatumNarozeni(p.birth_date) : null;
+  if (!d) return null;
+  const [r, m, den] = d.split('-').map(Number);
+  const dnes = new Date();
+  let vek = dnes.getFullYear() - r;
+  if (dnes.getMonth() + 1 < m || (dnes.getMonth() + 1 === m && dnes.getDate() < den)) vek--;
+  return vek;
+}
+
+function pfVeSkupine(hodnota, skupiny, k) {
+  const s = skupiny.find(x => x.k === k);
+  return !!s && hodnota != null && hodnota >= s.od && hodnota <= s.az;
+}
+
+// Aktivní členové a jejich profil (null = nevyplnil).
+function pfClenove() {
+  return state.members
+    .filter(m => m.isActive !== false)
+    .map(m => ({ m, p: profilClena(m.id) }));
+}
+
+function pfVyhovuje(c, f) {
+  const { m, p } = c;
+  for (const v of PF_VLASTNOSTI) {
+    const chci = f.vl[v.k];
+    if (!chci || (v.jen && !v.jen())) continue;
+    if (!!v.f(p, m) !== (chci === 'ano')) return false;
+  }
+  for (const key of Object.keys(f.styly)) {
+    if (!pfStylRole(p, key, f.styly[key])) return false;
+  }
+  if (f.uiaa) { const g = pfStupen(p, 'uiaa'); if (g == null || g < +f.uiaa) return false; }
+  if (f.sax) { const g = pfStupen(p, 'sax'); if (g == null || g < +f.sax) return false; }
+  if (f.zkusenost && !pfVeSkupine(pfRoky(p), PF_ZKUSENOST, f.zkusenost)) return false;
+  if (f.vek && state.krok21Ready && !pfVeSkupine(pfVek(p), PF_VEK, f.vek)) return false;
+  if (f.slabe) { const r = p ? p[f.slabe] : null; if (!(r >= 1 && r <= PF_SLABE_MAX)) return false; }
+  const q = normText(f.text || '').trim();
+  if (q && !normText([m.name, m.email, p && p.preferred_areas, p && p.bio].filter(Boolean).join(' ')).includes(q)) return false;
+  return true;
+}
+
+function pfVybrani() {
+  const f = pfStav();
+  return pfClenove().filter(c => pfVyhovuje(c, f));
+}
+
+function pfPodleJmena(a, b) {
+  return String(a.m.name).localeCompare(String(b.m.name), 'cs');
+}
+
+function pfTvar(n, jeden, dva, pet) {
+  return n === 1 ? jeden : (n >= 2 && n <= 4 ? dva : pet);
+}
+
+function pfProcenta(x, n) {
+  return n ? Math.round(x / n * 100) : 0;
+}
+
+// Podmínky filtru jako pilulky (text hledání má vlastní políčko).
+function pfAktivni(f) {
+  const out = [];
+  PF_VLASTNOSTI.forEach(v => {
+    const s = f.vl[v.k];
+    if (s && (!v.jen || v.jen())) out.push({ text: s === 'ano' ? '✓ ' + v.ano : '✗ ' + v.ne, ne: s === 'ne', zrus: `pfZrus('vl','${v.k}')` });
+  });
+  PROFIL_STYLY.forEach(s => {
+    const r = f.styly[s.key];
+    if (r) out.push({ text: PF_ROLE[r].ikona + ' ' + s.label + (r === 'leze' ? '' : ' – ' + PF_ROLE[r].text), zrus: `pfZrus('styl','${s.key}')` });
+  });
+  if (f.uiaa) out.push({ text: 'UIAA aspoň ' + f.uiaa, zrus: "pfZrus('uiaa')" });
+  if (f.sax) out.push({ text: 'Saská aspoň ' + f.sax, zrus: "pfZrus('sax')" });
+  const z = PF_ZKUSENOST.find(x => x.k === f.zkusenost);
+  if (z) out.push({ text: z.pil, zrus: "pfZrus('zkusenost')" });
+  const v = PF_VEK.find(x => x.k === f.vek);
+  if (v && state.krok21Ready) out.push({ text: 'Věk ' + v.label, zrus: "pfZrus('vek')" });
+  const b = PROFIL_BEZPECNOST.find(x => x.f === f.slabe);
+  if (b) out.push({ text: 'Slabé místo: ' + b.label, zrus: "pfZrus('slabe')" });
+  return out;
+}
+
+// Na úzkém displeji jezdí admin záložky do strany – po překreslení ukaž tu vybranou.
+// Posouvá se jen lišta záložek, stránka zůstane, kde byla.
+function ukazAktivniZalozku() {
+  const lista = document.querySelector('.admin-tabs');
+  const akt = lista && lista.querySelector('button.active');
+  if (!akt) return;
+  const r = akt.getBoundingClientRect(), rl = lista.getBoundingClientRect();
+  if (r.left < rl.left || r.right > rl.right) lista.scrollLeft += (r.left - rl.left) - (rl.width - r.width) / 2;
+}
+
+function pfPrekresli() {
+  render();
+  ukazAktivniZalozku();
+}
+
+function pfPrepni(k) {
+  const f = pfStav();
+  const dalsi = !f.vl[k] ? 'ano' : (f.vl[k] === 'ano' ? 'ne' : '');
+  if (dalsi) f.vl[k] = dalsi; else delete f.vl[k];
+  pfPrekresli();
+}
+
+function pfStyl(key) {
+  if (!PROFIL_STYLY.some(s => s.key === key)) return;
+  const f = pfStav();
+  const i = PF_ROLE_PORADI.indexOf(f.styly[key]);
+  if (i === PF_ROLE_PORADI.length - 1) delete f.styly[key];
+  else f.styly[key] = PF_ROLE_PORADI[i + 1];
+  pfPrekresli();
+}
+
+function pfNastav(k, hodnota) {
+  if (!PF_VYBERY.includes(k)) return;
+  pfStav()[k] = hodnota || '';
+  pfPrekresli();
+}
+
+function pfZrus(typ, k) {
+  const f = pfStav();
+  if (typ === 'vl') delete f.vl[k];
+  else if (typ === 'styl') delete f.styly[k];
+  else if (PF_VYBERY.includes(typ)) f[typ] = '';
+  pfPrekresli();
+}
+
+function pfZrusVse() {
+  state.ui.pf = null;
+  pfPrekresli();
+}
+
+function pfRozbal() {
+  state.ui.pfOtevreny = !state.ui.pfOtevreny;
+  pfPrekresli();
+}
+
+function pfPohled(v) {
+  state.ui.pfPohled = v === 'seznam' ? 'seznam' : 'prehled';
+  pfPrekresli();
+}
+
+// Proklik z přehledu: přidá podmínku k filtru a ukáže seznam lidí.
+function pfDrill(typ, a, b) {
+  const f = pfStav();
+  if (typ === 'vl') f.vl[a] = b === 'ne' ? 'ne' : 'ano';
+  else if (typ === 'styl') { if (PF_ROLE[b] && PROFIL_STYLY.some(s => s.key === a)) f.styly[a] = b; }
+  else if (PF_VYBERY.includes(typ)) f[typ] = a;
+  state.ui.pfPohled = 'seznam';
+  pfPrekresli();
+  const root = document.getElementById('pf-root');
+  if (root && root.scrollIntoView) root.scrollIntoView({ block: 'start' });
+}
+
+// Psaní do hledání: jen počty, pilulky a výsledek – políčko zůstane aktivní (jako hledejClena).
+function pfHledej(q) {
+  const f = pfStav();
+  f.text = q;
+  const vsichni = pfClenove();
+  const vybrani = vsichni.filter(c => pfVyhovuje(c, f));
+  const el = id => document.getElementById(id);
+  if (el('pf-pocet')) el('pf-pocet').innerHTML = renderPfPocet(vybrani.length, vsichni.length);
+  if (el('pf-pilulky')) el('pf-pilulky').innerHTML = renderPfPilulky(f);
+  if (el('pf-dole')) el('pf-dole').innerHTML = renderPfDole(vybrani, vsichni);
+}
+
+function pfKopiruj(co) {
+  const vybrani = pfVybrani().sort(pfPodleJmena);
+  let polozky, tvar;
+  if (co === 'email') { polozky = vybrani.map(c => c.m.email); tvar = ['e-mail', 'e-maily', 'e-mailů']; }
+  else if (co === 'tel') { polozky = vybrani.map(c => pfTelefon(c.p, c.m)); tvar = ['telefon', 'telefony', 'telefonů']; }
+  else { polozky = vybrani.map(c => c.m.name); tvar = ['jméno', 'jména', 'jmen']; }
+  polozky = polozky.filter(Boolean);
+  if (!polozky.length) { showToast('Nikdo k zkopírování'); return; }
+  const text = polozky.join(co === 'email' ? '; ' : ', ');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text)
+      .then(() => showToast(`✓ ${polozky.length} ${pfTvar(polozky.length, ...tvar)} ve schránce`))
+      .catch(() => showToast('Kopírování nevyšlo'));
+  } else {
+    showToast('Kopírování v tomhle prohlížeči nejde');
+  }
+}
+
+function pfOtevriProfil(id) {
+  const m = getMember(id);
+  if (!m) return;
+  const kontakt = [m.email, pfTelefon(profilClena(id), m)].filter(Boolean).map(escapeAttr).join(' · ');
+  openModal(`
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div class="modal-header">
+      <div class="modal-title">👤 ${escapeAttr(m.name)}</div>
+      <div class="modal-subtitle">${kontakt || 'bez kontaktu'}</div>
+    </div>
+    ${renderCiziProfil(id)}
+    <button type="button" class="btn btn-secondary" style="width:100%;margin-top:12px;"
+      onclick="openMemberDetail('${escapeAttr(id)}')">Konto a platby člena →</button>
+  `);
+}
+
+function renderAdminProfily() {
+  const f = pfStav();
+  const vsichni = pfClenove();
+  const vybrani = vsichni.filter(c => pfVyhovuje(c, f));
+  return `
+    <div id="pf-root">
+      ${renderPfFiltr(f, vybrani.length, vsichni.length)}
+      <div id="pf-dole">${renderPfDole(vybrani, vsichni)}</div>
+    </div>`;
+}
+
+function renderPfPocet(n, celkem) {
+  if (n === celkem) return `<b>${celkem}</b> ${pfTvar(celkem, 'aktivní člen', 'aktivní členové', 'aktivních členů')}`;
+  return `Vybráno <b>${n}</b> z ${celkem}`;
+}
+
+function renderPfPilulky(f) {
+  const akt = pfAktivni(f);
+  if (!akt.length && !String(f.text || '').trim()) return '';
+  return akt.map(a => `<span class="pf-pilulka${a.ne ? ' ne' : ''}">${escapeAttr(a.text)}<button type="button"
+      onclick="${a.zrus}" aria-label="Zrušit podmínku: ${escapeAttr(a.text)}">×</button></span>`).join('')
+    + `<button type="button" class="pf-zrusit" onclick="pfZrusVse()">Zrušit vše</button>`;
+}
+
+function renderPfFiltr(f, n, celkem) {
+  const otevreny = !!state.ui.pfOtevreny;
+  const aktivnich = pfAktivni(f).length;
+  const chip = v => {
+    const s = f.vl[v.k] || '';
+    const text = s === 'ano' ? '✓ ' + v.ano : (s === 'ne' ? '✗ ' + v.ne : v.ano);
+    const stav = s === 'ano' ? 'jen kdo má' : (s === 'ne' ? 'jen kdo nemá' : 'bez filtru');
+    return `<button type="button" class="pf-chip${s ? ' ' + s : ''}" onclick="pfPrepni('${v.k}')"
+      aria-label="${escapeAttr(v.ano)} – ${stav}">${escapeAttr(text)}</button>`;
+  };
+  const chipy = sk => PF_VLASTNOSTI.filter(v => v.sk === sk && (!v.jen || v.jen())).map(chip).join('');
+  const styl = s => {
+    const r = f.styly[s.key] || '';
+    return `<button type="button" class="pf-chip${r ? ' ' + r : ''}" onclick="pfStyl('${s.key}')"
+      aria-label="${escapeAttr(s.label)} – ${r ? PF_ROLE[r].text : 'bez filtru'}">${r ? PF_ROLE[r].ikona + ' ' : ''}${escapeAttr(s.label)}</button>`;
+  };
+  const vyber = (k, nazev, moznosti) => `
+    <label class="pf-select"><span>${nazev}</span>
+      <select data-pf="${k}" onchange="pfNastav('${k}', this.value)">
+        <option value="">–</option>
+        ${moznosti.map(([hodnota, text]) => `<option value="${escapeAttr(hodnota)}"${f[k] === hodnota ? ' selected' : ''}>${escapeAttr(text)}</option>`).join('')}
+      </select>
+    </label>`;
+  const stupne = ['4', '5', '6', '7', '8', '9', '10', '11', '12'].map(g => [g, g]);
+  return `
+    <div class="pf-filtr">
+      <div class="pf-filtr-head">
+        <div class="pf-filtr-title">🔎 Filtr profilů</div>
+        <div class="pf-pocet" id="pf-pocet">${renderPfPocet(n, celkem)}</div>
+      </div>
+      <input type="search" id="pf-hledat" class="pf-hledat" autocomplete="off"
+        placeholder="Hledat jméno, lokalitu nebo text o sobě…" aria-label="Hledat v profilech"
+        value="${escapeAttr(f.text || '')}" oninput="pfHledej(this.value)">
+      <div class="pf-pilulky" id="pf-pilulky">${renderPfPilulky(f)}</div>
+      <button type="button" class="pf-rozbal" onclick="pfRozbal()" aria-expanded="${otevreny ? 'true' : 'false'}">
+        ${otevreny ? '▴ Skrýt filtry' : '▾ Filtrovat podle profilu' + (aktivnich ? ` (${aktivnich})` : '')}
+      </button>
+      ${otevreny ? `
+      <div class="pf-panel">
+        <div class="pf-skupina">
+          <div class="pf-skupina-nazev">Evidence</div>
+          <div class="pf-chips">${chipy('evidence')}</div>
+        </div>
+        <div class="pf-skupina">
+          <div class="pf-skupina-nazev">Členství</div>
+          <div class="pf-chips">${chipy('clenstvi')}</div>
+        </div>
+        <div class="pf-skupina">
+          <div class="pf-skupina-nazev">Styl a mentoring</div>
+          <div class="pf-chips">${PROFIL_STYLY.map(styl).join('')}</div>
+          <div class="pf-napoveda">U stylu klikáním přepínáš: 🧗 leze → 🙋 chce mentora → 🎓 je mentor → zrušit.</div>
+          <div class="pf-chips" style="margin-top:8px;">${chipy('mentoring')}</div>
+        </div>
+        <div class="pf-skupina">
+          <div class="pf-skupina-nazev">Úroveň</div>
+          <div class="pf-selecty">
+            ${vyber('uiaa', 'UIAA aspoň', stupne)}
+            ${vyber('sax', 'Saská aspoň', stupne)}
+            ${vyber('zkusenost', 'Leze', PF_ZKUSENOST.map(s => [s.k, s.label]))}
+            ${state.krok21Ready ? vyber('vek', 'Věk', PF_VEK.map(s => [s.k, s.label])) : ''}
+          </div>
+        </div>
+        <div class="pf-skupina">
+          <div class="pf-skupina-nazev">Bezpečnost</div>
+          <div class="pf-chips">${chipy('bezpecnost')}</div>
+          <div class="pf-selecty" style="margin-top:8px;">
+            ${vyber('slabe', `Slabé místo (1–${PF_SLABE_MAX})`, PROFIL_BEZPECNOST.map(o => [o.f, o.label]))}
+          </div>
+        </div>
+        <div class="pf-napoveda" style="margin-top:12px;">Vlastnosti: 1. klik = má, 2. klik = nemá, 3. klik zruší. Všechny podmínky platí najednou.</div>
+      </div>` : ''}
+    </div>`;
+}
+
+function renderPfDole(vybrani, vsichni) {
+  const seznam = state.ui.pfPohled === 'seznam';
+  const prepinac = `
+    <div class="pf-switch" role="tablist" aria-label="Přehled nebo seznam lidí">
+      <button type="button" role="tab" aria-selected="${seznam ? 'false' : 'true'}" class="${seznam ? '' : 'active'}" onclick="pfPohled('prehled')">📊 Přehled</button>
+      <button type="button" role="tab" aria-selected="${seznam ? 'true' : 'false'}" class="${seznam ? 'active' : ''}" onclick="pfPohled('seznam')">📋 Seznam (${vybrani.length})</button>
+    </div>`;
+  if (!vybrani.length) {
+    return prepinac + `
+      <div class="pf-karta pf-prazdno">
+        <div class="pf-prazdno-ikona">🔍</div>
+        <div>Filtru nikdo neodpovídá.</div>
+        <button type="button" class="btn btn-secondary" style="margin-top:12px;" onclick="pfZrusVse()">Zrušit filtr</button>
+      </div>`;
+  }
+  return prepinac + (seznam ? renderPfSeznam(vybrani) : renderPfPrehled(vybrani, vsichni));
+}
+
+function renderPfPrehled(vybrani, vsichni) {
+  const N = vybrani.length;
+  const vl = k => PF_VLASTNOSTI.find(v => v.k === k);
+  const kolik = fn => vybrani.filter(fn).length;
+  const maVl = k => kolik(c => !!vl(k).f(c.p, c.m));
+  const rozpis = polozky => polozky.filter(([, x]) => x).map(([t, x]) => `${t} ${x}`).join(' · ');
+
+  // Řádek „x / N" s proužkem: klik = kdo má, tlačítko vpravo = kdo nemá.
+  const metr = (k, nazev, o = {}) => {
+    const v = vl(k);
+    if (!v || (v.jen && !v.jen())) return '';
+    const x = maVl(k), zbytek = N - x, ne = o.ne || 'chybí';
+    return `
+      <div class="pf-metr">
+        <button type="button" class="pf-metr-btn" onclick="pfDrill('vl','${k}','ano')"${x ? '' : ' disabled'}
+          aria-label="${escapeAttr(nazev)}: ${x} z ${N}">
+          <span class="pf-metr-radek"><span>${escapeAttr(nazev)}</span>
+            <span class="pf-metr-cislo">${x}<span class="z"> / ${N}</span></span></span>
+          <span class="pf-bar"><span style="width:${pfProcenta(x, N)}%"></span></span>
+          ${o.doplnek ? `<span class="pf-metr-doplnek">${o.doplnek}</span>` : ''}
+        </button>
+        ${zbytek ? `<button type="button" class="pf-chybi${o.neutral ? ' neutral' : ''}" onclick="pfDrill('vl','${k}','ne')"
+          aria-label="${escapeAttr(nazev)} – ${ne}: ${zbytek}">${ne} ${zbytek}</button>`
+          : '<span class="pf-chybi ok">✓ všichni</span>'}
+      </div>`;
+  };
+  // Seřazené skupiny (stupně, roky, věk): jedna barva, hodnota na konci proužku.
+  const sloupec = (popis, x, z, barva, akce) => `
+    <button type="button" class="pf-sl"${x ? ` onclick="${akce}"` : ' disabled'} aria-label="${escapeAttr(popis)}: ${x}">
+      <span class="pf-sl-nazev">${escapeAttr(popis)}</span>
+      <span class="pf-sl-plocha"><i style="width:${z ? (x / z * 85).toFixed(1) : 0}%;background:${barva};"></i><b>${x}</b></span>
+    </button>`;
+  const dlazdice = (popis, hodnota, pod, akce) => `
+    <button type="button" class="stat-card pf-stat"${akce ? ` onclick="${akce}"` : ' disabled'}>
+      <span class="stat-label">${popis}</span>
+      <span class="stat-value">${hodnota}</span>
+      ${pod ? `<span class="pf-stat-pod">${pod}</span>` : ''}
+    </button>`;
+
+  const vyplneno = maVl('vyplnen'), mentoru = maVl('mentor'), chceMentora = maVl('chce');
+
+  // Styly: varování, když někdo chce mentora a v celém oddíle pro ten styl žádný není.
+  let chybiMentor = false;
+  const radkyStylu = PROFIL_STYLY.map(s => {
+    const n = role => kolik(c => pfStylRole(c.p, s.key, role));
+    const leze = n('leze'), chce = n('chce'), mentor = n('mentor');
+    const varuj = chce > 0 && !vsichni.some(c => pfStylRole(c.p, s.key, 'mentor'));
+    if (varuj) chybiMentor = true;
+    const bunka = (x, role) => x
+      ? `<button type="button" class="pf-num" onclick="pfDrill('styl','${s.key}','${role}')"
+          aria-label="${escapeAttr(s.label)} – ${PF_ROLE[role].text}: ${x}">${x}</button>`
+      : `<span class="pf-nula" aria-label="${escapeAttr(s.label)} – ${PF_ROLE[role].text}: nikdo">–</span>`;
+    return `<tr><td>${escapeAttr(s.label)}</td><td>${bunka(leze, 'leze')}</td>
+      <td>${bunka(chce, 'chce')}${varuj ? '<span class="pf-varovani" title="Pro tenhle styl v oddíle není žádný mentor">⚠</span>' : ''}</td>
+      <td>${bunka(mentor, 'mentor')}</td></tr>`;
+  }).join('');
+
+  const obtiznost = sys => {
+    const t = PROFIL_TEPLOMERY[sys];
+    const hodnoty = vybrani.map(c => pfStupen(c.p, sys)).filter(g => g != null);
+    const hlavicka = `<div class="pf-podnadpis">${t.nazev} <span>· vyplnilo ${hodnoty.length} z ${N}</span></div>`;
+    if (!hodnoty.length) return hlavicka + '<div class="pf-pozn">Zatím nikdo nevyplnil.</div>';
+    return hlavicka + PF_PRAHY.map((g, i) => sloupec('aspoň ' + g, hodnoty.filter(h => h >= +g).length,
+      hodnoty.length, PF_RADA[i], `pfDrill('${sys}','${g}')`)).join('');
+  };
+
+  const rozlozeni = (skupiny, hodnotaFn, typ, rada) => {
+    const hodnoty = vybrani.map(c => hodnotaFn(c.p)).filter(v => v != null);
+    return skupiny.map((s, i) => sloupec(s.label, hodnoty.filter(v => v >= s.od && v <= s.az).length,
+      hodnoty.length, PF_RADA[rada[i]], `pfDrill('${typ}','${s.k}')`)).join('')
+      + `<div class="pf-pozn" style="margin-top:4px;">Nevyplněno: ${N - hodnoty.length}</div>`;
+  };
+
+  const sebehodnoceni = PROFIL_BEZPECNOST.map(o => {
+    const hodnoty = vybrani.map(c => (c.p ? c.p[o.f] : null)).filter(v => v >= 1 && v <= 10);
+    const prumer = hodnoty.length ? hodnoty.reduce((a, b) => a + b, 0) / hodnoty.length : null;
+    const slabych = hodnoty.filter(v => v <= PF_SLABE_MAX).length;
+    return `
+      <div class="pf-metr">
+        <div class="pf-metr-btn pf-staticky">
+          <span class="pf-metr-radek"><span>${escapeAttr(o.label)}</span>
+            <span class="pf-metr-cislo">${prumer == null ? '–' : '⌀ ' + prumer.toFixed(1).replace('.', ',')}<span class="z"> / 10</span></span></span>
+          <span class="pf-bar"><span style="width:${prumer == null ? 0 : Math.round(prumer * 10)}%"></span></span>
+          <span class="pf-metr-doplnek">hodnotilo ${hodnoty.length} z ${N}</span>
+        </div>
+        ${slabych ? `<button type="button" class="pf-chybi" onclick="pfDrill('slabe','${o.f}')"
+          aria-label="${escapeAttr(o.label)} – slabých (1–${PF_SLABE_MAX}): ${slabych}">slabých ${slabych}</button>`
+          : '<span class="pf-chybi ok">–</span>'}
+      </div>`;
+  }).join('');
+
+  const pojisteni = rozpis([
+    ['ČHS Trio', kolik(c => c.p && c.p.insurance === 'chs_trio')],
+    ['Alpenverein', kolik(c => c.p && c.p.insurance === 'alpenverein')],
+  ]);
+  const lekarnicka = rozpis([
+    ['má vždy', kolik(c => c.p && c.p.first_aid_kit === 'always')],
+    ['bere do hor', kolik(c => c.p && c.p.first_aid_kit === 'mountains')],
+    ['nenosí', kolik(c => c.p && c.p.first_aid_kit === 'never')],
+  ]);
+  const prilba = rozpis([
+    ['v horách', kolik(c => c.p && c.p.helmet_mountains)],
+    ['na písku', kolik(c => c.p && c.p.helmet_pisek)],
+    ['na sportovkách', kolik(c => c.p && c.p.helmet_sport)],
+    ['⚠ nikdy', kolik(c => c.p && c.p.helmet_never)],
+  ]);
+  const jisteni = rozpis(PROFIL_JISTENI.map(o => [o.label, kolik(c => c.p && c.p[o.f])]));
+
+  return `
+    <div class="stats-grid">
+      ${dlazdice(N === vsichni.length ? 'Aktivních členů' : 'Ve výběru', N,
+        N === vsichni.length ? '' : 'z ' + vsichni.length, "pfPohled('seznam')")}
+      ${dlazdice('Vyplněný profil', vyplneno, pfProcenta(vyplneno, N) + ' %', vyplneno ? "pfDrill('vl','vyplnen','ano')" : '')}
+      ${dlazdice('Mentoři', mentoru, 'aspoň v jednom stylu', mentoru ? "pfDrill('vl','mentor','ano')" : '')}
+      ${dlazdice('Chce mentora', chceMentora, chybiMentor ? '⚠ někde chybí mentor' : '', chceMentora ? "pfDrill('vl','chce','ano')" : '')}
+    </div>
+
+    <div class="pf-karta">
+      <div class="pf-karta-titulek">🧗 Styly a mentoring</div>
+      <div class="pf-pozn">Klikni na číslo a uvidíš, kdo to je.</div>
+      <table class="pf-tab">
+        <thead><tr><th>Styl</th><th>Leze</th><th>Chce<br>mentora</th><th>Je<br>mentor</th></tr></thead>
+        <tbody>${radkyStylu}</tbody>
+      </table>
+      ${chybiMentor ? '<div class="pf-pozn" style="margin-top:8px;"><span class="pf-varovani">⚠</span> Někdo chce mentora, ale pro ten styl v oddíle žádný mentor není.</div>' : ''}
+    </div>
+
+    <div class="pf-karta">
+      <div class="pf-karta-titulek">🛡️ Bezpečnost</div>
+      ${metr('course_zdravoveda', 'Zdravověda')}
+      ${metr('course_metodika', 'Metodika')}
+      ${metr('course_pady', 'Chytání pádů')}
+      ${metr('lekarnicka', 'Nosí lékárničku', { ne: 'nenosí', doplnek: lekarnicka })}
+      ${metr('prilba', 'Nosí přilbu', { ne: 'nenosí', doplnek: prilba })}
+      ${jisteni ? `<div class="pf-pozn" style="margin-top:8px;">Jistí: ${jisteni}</div>` : ''}
+      <div class="pf-podnadpis" style="margin-top:14px;">Sebehodnocení znalostí (1–10)</div>
+      ${sebehodnoceni}
+    </div>
+
+    <div class="pf-karta">
+      <div class="pf-karta-titulek">📈 Obtížnost</div>
+      <div class="pf-pozn">Kolik lidí leze aspoň daný stupeň – podle horní hranice teploměru v profilu.</div>
+      ${obtiznost('uiaa')}
+      ${obtiznost('sax')}
+    </div>
+
+    <div class="pf-karta">
+      <div class="pf-karta-titulek">⏳ ${state.krok21Ready ? 'Zkušenosti a věk' : 'Zkušenosti'}</div>
+      <div class="pf-podnadpis">Jak dlouho leze</div>
+      <div style="--pf-sl-sirka:118px;">${rozlozeni(PF_ZKUSENOST, pfRoky, 'zkusenost', PF_RADA_4)}</div>
+      ${state.krok21Ready ? `
+      <div class="pf-podnadpis" style="margin-top:12px;">Věk</div>
+      <div style="--pf-sl-sirka:118px;">${rozlozeni(PF_VEK, pfVek, 'vek', PF_RADA_5)}</div>` : ''}
+    </div>
+
+    <div class="pf-karta">
+      <div class="pf-karta-titulek">📋 Evidence</div>
+      ${metr('vyplnen', 'Vyplněný profil')}
+      ${metr('gdpr', 'Souhlas GDPR')}
+      ${metr('narozeni', 'Datum narození')}
+      ${metr('telefon', 'Telefon')}
+      ${metr('prispevek', 'Příspěvek ' + popisSezony(aktualniSezona()))}
+    </div>
+
+    <div class="pf-karta">
+      <div class="pf-karta-titulek">🎫 Členství a pojištění</div>
+      ${metr('pojisteni', 'Má pojištění', { ne: 'nemá', doplnek: pojisteni })}
+      ${metr('chs', 'Člen ČHS', { ne: 'ostatní', neutral: true })}
+      ${metr('instruktor', 'Instruktor ČHS', { ne: 'ostatní', neutral: true })}
+      ${metr('student', 'Student', { ne: 'ostatní', neutral: true })}
+    </div>`;
+}
+
+function renderPfSeznam(vybrani) {
+  const serazeni = [...vybrani].sort(pfPodleJmena);
+  const emailu = serazeni.filter(c => c.m.email).length;
+  const telefonu = serazeni.filter(c => pfTelefon(c.p, c.m)).length;
+  return `
+    <div class="pf-kopie">
+      <button type="button" onclick="pfKopiruj('email')"${emailu ? '' : ' disabled'}>📋 E-maily (${emailu})</button>
+      <button type="button" onclick="pfKopiruj('tel')"${telefonu ? '' : ' disabled'}>📋 Telefony (${telefonu})</button>
+      <button type="button" onclick="pfKopiruj('jmena')">📋 Jména</button>
+    </div>
+    <div id="pf-list">
+      ${serazeni.map(({ m, p }) => {
+        const kontakt = [m.email, pfTelefon(p, m)].filter(Boolean).join(' · ');
+        return `
+        <button type="button" class="admin-list-item pf-item" onclick="pfOtevriProfil('${escapeAttr(m.id)}')">
+          <span class="member-avatar">${escapeAttr(getInitials(String(m.name || '?')))}</span>
+          <span class="info">
+            <span class="title">${escapeAttr(m.name)}${m.isAdmin ? ' <span class="admin-badge">ADMIN</span>' : ''}</span>
+            <span class="subtitle">${escapeAttr(shrnutiProfilu(p))}</span>
+            ${kontakt ? `<span class="subtitle">${escapeAttr(kontakt)}</span>` : ''}
+          </span>
+          <span class="right" aria-hidden="true">→</span>
+        </button>`;
+      }).join('')}
+    </div>`;
 }
 
 // ============================================
