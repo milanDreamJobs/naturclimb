@@ -895,6 +895,19 @@
   .clen-name { font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 700; }
   .clen-sub { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
   .clen-empty { text-align: center; color: white; text-shadow: 0 2px 6px rgba(0,0,0,.5); font-size: 14px; padding: 16px 0; }
+  /* Hledání mentora / parťáka podle stylu */
+  .clen-filtr {
+    background: var(--paper-translucent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1.5px solid var(--ink); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px;
+  }
+  .clen-filtr-radek + .clen-filtr-radek { margin-top: 10px; }
+  .clen-filtr-popis {
+    font-size: 11px; font-weight: 700; color: var(--ink-soft); text-transform: uppercase;
+    letter-spacing: 0.06em; margin-bottom: 6px;
+  }
+  .clen-filtr .prof-chip { padding: 5px 11px; }
+  .clen-pocet { color: white; text-shadow: 0 2px 6px rgba(0,0,0,.5); font-size: 12px; font-weight: 600; margin: 2px 0 8px 2px; }
+  .clen-role { color: var(--primary); font-weight: 600; }
   .prof-help {
     display: inline-flex; align-items: center; justify-content: center;
     width: 18px; height: 18px; margin-left: 4px; vertical-align: middle;
@@ -2753,6 +2766,8 @@ async function logout() {
   state.clubProfiles = {};
   state.clubProfilesReady = false;
   state.ui.clenHledat = '';
+  state.ui.clenRole = '';
+  state.ui.clenStyl = '';
   state.ui.pf = null;
   state.ui.pfOtevreny = false;
   state.ui.pfPohled = 'prehled';
@@ -3906,6 +3921,7 @@ function renderClenove() {
       <input type="search" id="clen-hledat" value="${escapeAttr(state.ui.clenHledat || '')}"
         placeholder="Hledat člena podle jména…" autocomplete="off" oninput="hledejClena(this.value)">
     </div>
+    <div class="clen-filtr" id="clen-filtr">${renderClenFiltr()}</div>
     <div id="clen-list">${renderClenSeznam()}</div>
   `;
 }
@@ -3923,21 +3939,82 @@ function shrnutiProfilu(p) {
   return casti.length ? casti.join(' · ') : 'Profil zatím nevyplnil';
 }
 
+// Kdo: všichni / mentoři / kdo chce mentora. Role se počítá jen u stylu, který má
+// člen zaškrtnutý (stejně jako v jeho profilu). Data jsou z pohledu bez data narození.
+const CLEN_ROLE = [
+  { k: '', label: 'Všichni' },
+  { k: 'mentor', label: '🎓 Mentoři' },
+  { k: 'chce', label: '🙋 Chtějí mentora' },
+];
+
+function renderClenFiltr() {
+  const role = state.ui.clenRole || '';
+  const styl = state.ui.clenStyl || '';
+  const chip = (typ, k, label, on) => `<button type="button" class="prof-chip${on ? ' on' : ''}" role="radio"
+    aria-checked="${on ? 'true' : 'false'}" onclick="nastavClenFiltr('${typ}','${k}')">${label}</button>`;
+  return `
+    <div class="clen-filtr-radek">
+      <div class="clen-filtr-popis">Kdo</div>
+      <div class="prof-chips" role="radiogroup" aria-label="Kdo">
+        ${CLEN_ROLE.map(r => chip('role', r.k, r.label, role === r.k)).join('')}
+      </div>
+    </div>
+    <div class="clen-filtr-radek">
+      <div class="clen-filtr-popis">Styl</div>
+      <div class="prof-chips" role="radiogroup" aria-label="Styl">
+        ${chip('styl', '', 'Všechny', !styl)}
+        ${PROFIL_STYLY.map(s => chip('styl', s.key, escapeAttr(s.label), styl === s.key)).join('')}
+      </div>
+    </div>`;
+}
+
+// Jen přepíše filtr a seznam – zbytek stránky (rozepsaný profil) zůstane, jak je.
+function nastavClenFiltr(typ, k) {
+  if (typ === 'role' && CLEN_ROLE.some(r => r.k === k)) state.ui.clenRole = k;
+  else if (typ === 'styl' && (k === '' || PROFIL_STYLY.some(s => s.key === k))) state.ui.clenStyl = k;
+  else return;
+  const filtr = document.getElementById('clen-filtr');
+  if (filtr) filtr.innerHTML = renderClenFiltr();
+  const el = document.getElementById('clen-list');
+  if (el) el.innerHTML = renderClenSeznam();
+}
+
 // Filtr se dělá vynecháním z pole (ne schováváním), viz CLAUDE.md.
 function renderClenSeznam() {
   const q = normText(state.ui.clenHledat || '').trim();
+  const role = state.ui.clenRole || '';
+  const styl = state.ui.clenStyl || '';
+  const stylNazev = (PROFIL_STYLY.find(s => s.key === styl) || {}).label || '';
+  const vyhovuje = p => {
+    if (styl) return pfStylRole(p, styl, role || 'leze');
+    return !role || pfMaRoli(p, role);
+  };
   const clenove = state.members
     .filter(m => m.isActive !== false && m.id !== state.currentUserId)
     .filter(m => !q || normText(m.name).includes(q))
+    .filter(m => vyhovuje(profilClena(m.id)))
     .sort((a, b) => String(a.name).localeCompare(String(b.name), 'cs'));
   if (!clenove.length) {
-    return `<div class="clen-empty">${q ? 'Nikdo takový v oddíle není.' : 'Zatím tu nikdo další není.'}</div>`;
+    let prazdno = 'Zatím tu nikdo další není.';
+    if (q) prazdno = 'Nikdo takový v oddíle není.';
+    else if (role === 'mentor') prazdno = styl ? `Pro styl „${stylNazev}“ zatím v oddíle žádný mentor není.` : 'Zatím se nikdo nepřihlásil jako mentor.';
+    else if (role === 'chce') prazdno = styl ? `Pro styl „${stylNazev}“ teď nikdo mentora nehledá.` : 'Teď nikdo mentora nehledá.';
+    else if (styl) prazdno = `Styl „${stylNazev}“ zatím nikdo v profilu nemá.`;
+    return `<div class="clen-empty">${escapeAttr(prazdno)}</div>`;
   }
-  return clenove.map(m => `
+  const stylyRole = (p, r) => PROFIL_STYLY.filter(s => pfStylRole(p, s.key, r)).map(s => s.label).join(', ');
+  return ((q || role || styl) ? `<div class="clen-pocet">Nalezeno: ${clenove.length}</div>` : '')
+    + clenove.map(m => {
+      const p = profilClena(m.id);
+      const extra = role === 'mentor' ? '🎓 Mentor: ' + stylyRole(p, 'mentor')
+        : (role === 'chce' ? '🙋 Chce mentora: ' + stylyRole(p, 'chce') : '');
+      return `
     <button type="button" class="clen-item" onclick="openClenProfil('${escapeAttr(m.id)}')">
       <div class="clen-name">${escapeAttr(m.name)}</div>
-      <div class="clen-sub">${escapeAttr(shrnutiProfilu(profilClena(m.id)))}</div>
-    </button>`).join('');
+      <div class="clen-sub">${escapeAttr(shrnutiProfilu(p))}</div>
+      ${extra ? `<div class="clen-sub clen-role">${escapeAttr(extra)}</div>` : ''}
+    </button>`;
+    }).join('');
 }
 
 // Jen přepíše seznam – políčko hledání zůstane aktivní.
